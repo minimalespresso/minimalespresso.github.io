@@ -3015,7 +3015,7 @@
     /* App de Minimal Espresso: sólo la columna derecha del inicio. */
     .hero-side-grid {
       display: grid;
-      grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1.4fr) minmax(280px, 1fr);
     }
     .hero-side-grid > .hero-side-card {
       height: 100%;
@@ -3129,13 +3129,13 @@
     /* Miellé: PNG original, proveedor visible y tipografía compartida con Pickup & Delivery. */
     .hero-mielle-card {
       --tile-image: none;
-      background: radial-gradient(ellipse at 23% 75%, rgba(94,77,62,.14), transparent 65%), #302a25;
+      background: radial-gradient(ellipse at 23% 75%, rgba(109,76,51,.12), transparent 65%), #392b22;
     }
     .hero-mielle-card::before, .hero-mielle-card::after { display: none; }
     .hero-mielle-layout {
       position: relative; z-index: 2; width: 100%; height: 100%;
       display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 57%);
-      align-items: center;
+      align-items: center; padding-bottom: 72px;
     }
     .hero-mielle-art {
       position: relative; min-width: 0; height: 100%;
@@ -3151,22 +3151,17 @@
       min-width: 0; padding: 12px clamp(18px, 2.8vw, 42px) 12px 12px;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
     }
-    .hero-mielle-supplier {
-      font-family: "DM Sans", sans-serif; font-size: clamp(.52rem, .7vw, .62rem);
-      font-weight: 500; line-height: 1.4; letter-spacing: .14em; color: #f6eee7;
-    }
     .hero-mielle-brand { display: block; position: relative; width: 170px; height: 84px; overflow: hidden; margin-top: 4px; }
     .hero-mielle-brand img { position: absolute; width: 196px; height: 196px; max-width: none; top: -51px; left: -29px; object-fit: contain; }
     .hero-mielle-description { margin: 8px 0 0; color: #f6eee7; }
     .hero-mielle-details .hero-mielle-availability { top: 0; margin-top: 10px; }
     @media (max-width: 900px) {
-      .hero-mielle-card { min-height: 300px; }
-      .hero-mielle-layout { min-height: 300px; }
+      .hero-mielle-card { min-height: 360px; }
+      .hero-mielle-layout { min-height: 360px; padding-bottom: 68px; }
       .hero-mielle-details { padding-top: 16px; padding-bottom: 16px; }
     }
     @media (max-width: 380px) {
       .hero-mielle-details { padding-left: 6px; padding-right: 14px; }
-      .hero-mielle-supplier { letter-spacing: .1em; }
     }
 
   </style>
@@ -3286,7 +3281,7 @@
             <div class="hero-app-content">
               <div class="hero-app-copy">
                 <span class="hero-app-eyebrow">MINIMAL ESPRESSO APP</span>
-                <h2>Ahora en<br>iPhone.</h2>
+                <h2>Ahora en<br>iOS</h2>
                 <p class="hero-app-description">Pide a tu ritmo.<br>Acumula recompensas.</p>
                 <img class="hero-app-store-badge" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                      alt="Download on the App Store" width="144" height="48" loading="eager">
@@ -3318,7 +3313,7 @@
                 <img src="mielle-reposteria.png" alt="Selección de repostería de Miellé" width="1200" height="897" loading="eager" decoding="async">
               </div>
               <div class="hero-mielle-details">
-                <span class="hero-mielle-supplier">NUESTRA REPOSTERÍA, A CARGO DE</span>
+                <span class="hero-app-eyebrow hero-mielle-supplier">NUESTRA REPOSTERÍA, A CARGO DE</span>
                 <span class="hero-mielle-brand">
                   <img src="miellelogohighqty.PNG" alt="Miellé Repostería" width="1408" height="1408" loading="eager" decoding="async">
                 </span>
