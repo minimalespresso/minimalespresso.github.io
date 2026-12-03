@@ -503,7 +503,7 @@
         rgba(0,0,0,.55);
     }
 
-    .hero-side-card p {
+    .hero-side-card p:not(.hero-main-description) {
       max-width: 520px;
 
       margin-top:
@@ -3125,6 +3125,50 @@
       .hero-app-phone, .hero-app-phone-reflection { transition: none; transform: none !important; }
     }
 
+
+    /* Miellé: PNG original, proveedor visible y tipografía compartida con Pickup & Delivery. */
+    .hero-mielle-card {
+      --tile-image: none;
+      background: radial-gradient(ellipse at 23% 75%, rgba(94,77,62,.14), transparent 65%), #302a25;
+    }
+    .hero-mielle-card::before, .hero-mielle-card::after { display: none; }
+    .hero-mielle-layout {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 57%);
+      align-items: center;
+    }
+    .hero-mielle-art {
+      position: relative; min-width: 0; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px 0 12px 12px;
+    }
+    .hero-mielle-art img {
+      display: block; width: 105%; max-width: none; height: auto; max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 16px rgba(0,0,0,.38)) drop-shadow(0 4px 5px rgba(0,0,0,.22));
+    }
+    .hero-mielle-details {
+      min-width: 0; padding: 12px clamp(18px, 2.8vw, 42px) 12px 12px;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    }
+    .hero-mielle-supplier {
+      font-family: "DM Sans", sans-serif; font-size: clamp(.52rem, .7vw, .62rem);
+      font-weight: 500; line-height: 1.4; letter-spacing: .14em; color: #f6eee7;
+    }
+    .hero-mielle-brand { display: block; position: relative; width: 170px; height: 84px; overflow: hidden; margin-top: 4px; }
+    .hero-mielle-brand img { position: absolute; width: 196px; height: 196px; max-width: none; top: -51px; left: -29px; object-fit: contain; }
+    .hero-mielle-description { margin: 8px 0 0; color: #f6eee7; }
+    .hero-mielle-details .hero-mielle-availability { top: 0; margin-top: 10px; }
+    @media (max-width: 900px) {
+      .hero-mielle-card { min-height: 300px; }
+      .hero-mielle-layout { min-height: 300px; }
+      .hero-mielle-details { padding-top: 16px; padding-bottom: 16px; }
+    }
+    @media (max-width: 380px) {
+      .hero-mielle-details { padding-left: 6px; padding-right: 14px; }
+      .hero-mielle-supplier { letter-spacing: .1em; }
+    }
+
   </style>
 </head>
 
@@ -3268,30 +3312,20 @@
 
           <!-- MIELLÉ -->
 
-          <a
-            class="hero-tile hero-side-card hero-mielle-card"
-            href="reposteria.html"
-          >
-
-            <div class="hero-tile-content">
-
-              <img
-                src="miellelogohighqty.PNG"
-                class="hero-mielle-logo"
-                alt="Miellé"
-              >
-
-              <h2 class="hero-mielle-copy">
-                Nuestra selección de repostería,<br>
-                a cargo de Miellé.
-              </h2>
-
-              <span class="hero-mielle-availability">
-                VER DISPONIBILIDAD
-              </span>
-
+          <a class="hero-tile hero-side-card hero-mielle-card" href="reposteria.html">
+            <div class="hero-mielle-layout">
+              <div class="hero-mielle-art">
+                <img src="mielle-reposteria.png" alt="Selección de repostería de Miellé" width="1200" height="897" loading="eager" decoding="async">
+              </div>
+              <div class="hero-mielle-details">
+                <span class="hero-mielle-supplier">NUESTRA REPOSTERÍA, A CARGO DE</span>
+                <span class="hero-mielle-brand">
+                  <img src="miellelogohighqty.PNG" alt="Miellé Repostería" width="1408" height="1408" loading="eager" decoding="async">
+                </span>
+                <p class="hero-main-description hero-mielle-description">El complemento<br>perfecto para tu café.</p>
+                <span class="hero-mielle-availability">CONSULTAR</span>
+              </div>
             </div>
-
           </a>
 
 
