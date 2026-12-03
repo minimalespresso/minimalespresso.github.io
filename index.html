@@ -3011,6 +3011,120 @@
 
     }
 
+
+    /* App de Minimal Espresso: sólo la columna derecha del inicio. */
+    .hero-side-grid {
+      display: grid;
+      grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .hero-side-grid > .hero-side-card {
+      height: 100%;
+    }
+    .hero-app-card {
+      background: #13100e;
+      color: #f6eee7;
+    }
+    .hero-app-card::before {
+      background: radial-gradient(ellipse at 84% 58%, rgba(138,91,54,.19), transparent 61%),
+        linear-gradient(145deg, rgba(0,0,0,.15), transparent 62%);
+    }
+    .hero-app-card::after { display: none; }
+    .hero-app-content { position: relative; z-index: 2; width: 100%; height: 100%; }
+    .hero-app-copy {
+      position: absolute;
+      left: 8%; top: 55%; width: 44%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .hero-app-eyebrow {
+      color: #bca898; font-size: .75rem; line-height: 1.4;
+      font-weight: 600; letter-spacing: .18em;
+    }
+    .hero-app-card h2 {
+      margin-top: 18px;
+      color: #f6eee7; font-size: clamp(2.5rem, 4.3vw, 4rem);
+      line-height: .98; letter-spacing: -.025em; font-weight: 700;
+      text-shadow: none; text-wrap: initial;
+    }
+    .hero-app-card .hero-app-description {
+      margin-top: 20px; color: #c8bcb1;
+      font-family: "DM Sans", sans-serif; font-size: 1rem;
+      line-height: 1.6; font-weight: 400;
+    }
+    .hero-app-store-badge {
+      display: block; height: 48px; width: auto; max-width: 100%;
+      margin-top: 26px;
+    }
+    .hero-app-device {
+      position: absolute; right: 7%; top: 55%;
+      height: min(86%, 480px); aspect-ratio: 1270 / 2632;
+      transform: translateY(-50%);
+    }
+    .hero-app-phone {
+      position: relative; width: 100%; height: 100%;
+      transform: translate3d(0,0,0);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1);
+      will-change: transform;
+    }
+    .hero-app-phone-metal {
+      position: relative; width: 100%; height: 100%; padding: 2px; border-radius: 34px;
+      background: linear-gradient(110deg,#e8ded2 0%,#796d62 17%,#d5c7ba 31%,#3b3732 66%,#c3b8ad 89%,#e5d7ca);
+      box-shadow: 0 24px 42px rgba(0,0,0,.6), inset 0 0 1px rgba(255,255,255,.8);
+    }
+    .hero-app-phone-metal::before {
+      content: ""; position: absolute; left: -2px; top: 24%; height: 13%; width: 2px;
+      border-radius: 3px; background: linear-gradient(#c4b9ac,#50483f,#a99e91);
+    }
+    .hero-app-phone-metal::after {
+      content: ""; position: absolute; right: -2px; top: 30%; height: 10%; width: 2px;
+      border-radius: 3px; background: linear-gradient(#b0a292,#4e4740,#a99e91);
+    }
+    .hero-app-phone-bezel {
+      padding: 5px; height: 100%; background: #070707; border-radius: 32px;
+    }
+    .hero-app-phone-screen {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      border-radius: 27px; background: #19100c; isolation: isolate;
+    }
+    .hero-app-phone-screen > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hero-app-phone-island {
+      position: absolute; top: 2%; left: 36%; width: 28%; height: 3.5%;
+      background: #050505; border-radius: 999px; z-index: 2;
+    }
+    .hero-app-phone-reflection {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 39%,transparent 40%);
+      opacity: .6; transition: transform .3s ease, opacity .3s ease;
+    }
+    .hero-app-phone-shadow {
+      position: absolute; left: 4%; right: 4%; bottom: -16px; height: 17px;
+      border-radius: 50%; background: rgba(0,0,0,.5); filter: blur(12px);
+    }
+    .hero-app-card:focus-visible .hero-app-phone { transform: translate3d(0,-4px,0); }
+    @media (max-width: 900px) {
+      .hero-side-grid { grid-template-rows: repeat(2, auto); }
+      .hero-side-grid > .hero-side-card { height: auto; }
+      .hero-app-card, .hero-app-content { min-height: 460px; }
+      .hero-app-device { height: min(82%, 420px); top: 53%; right: 7%; }
+      .hero-app-copy { top: 52%; }
+      .hero-app-card h2 { font-size: clamp(2rem, 5.8vw, 3.2rem); }
+    }
+    @media (max-width: 480px) {
+      .hero-app-card, .hero-app-content { min-height: 430px; }
+      .hero-app-copy { left: 6%; width: 40%; top: 53%; }
+      .hero-app-eyebrow { font-size: .7rem; letter-spacing: .12em; }
+      .hero-app-card h2 { margin-top: 14px; font-size: clamp(1.7rem, 6.2vw, 2rem); }
+      .hero-app-card .hero-app-description { margin-top: 16px; }
+      .hero-app-store-badge { height: 40px; margin-top: 22px; }
+      .hero-app-device { height: 72%; right: 4%; top: 55%; }
+      .hero-app-phone-metal { border-radius: 27px; }
+      .hero-app-phone-bezel { padding: 4px; border-radius: 25px; }
+      .hero-app-phone-screen { border-radius: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-app-phone, .hero-app-phone-reflection { transition: none; transform: none !important; }
+    }
+
   </style>
 </head>
 
@@ -3120,35 +3234,35 @@
         <div class="hero-side-grid">
 
 
-          <!-- MENÚ -->
-
-          <a
-            class="hero-tile hero-side-card hero-menu-card"
-            href="Menu.png"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-
-            <div class="hero-tile-content">
-
-              <h2>
-                Encuentra tu favorito.
-              </h2>
-
-              <span class="hero-card-cta">
-                EXPLORA NUESTRO MENÚ →
-              </span>
-
+          <!-- APP PARA IPHONE -->
+          <a class="hero-tile hero-side-card hero-app-card"
+             href="https://apps.apple.com/mx/app/minimal-espresso/id6838548438"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Descargar Minimal Espresso en la App Store">
+            <div class="hero-app-content">
+              <div class="hero-app-copy">
+                <span class="hero-app-eyebrow">MINIMAL ESPRESSO APP</span>
+                <h2>Ahora en<br>iPhone.</h2>
+                <p class="hero-app-description">Pide a tu ritmo.<br>Acumula recompensas.</p>
+                <img class="hero-app-store-badge" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                     alt="Download on the App Store" width="144" height="48" loading="eager">
+              </div>
+              <div class="hero-app-device" aria-hidden="true">
+                <div class="hero-app-phone-shadow"></div>
+                <div class="hero-app-phone">
+                  <div class="hero-app-phone-metal">
+                    <div class="hero-app-phone-bezel">
+                      <div class="hero-app-phone-screen">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/1b/0d/961b0d5a-8a0a-672e-fd53-ce9c022d63b6/02-menu.png/647x1400bb.jpg" alt="" width="647" height="1400"
+                             loading="eager" decoding="async">
+                        <span class="hero-app-phone-island"></span>
+                        <span class="hero-app-phone-reflection"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-
-
-            <img
-              src="menupreview.PNG"
-              class="hero-menu-preview"
-              alt=""
-              aria-hidden="true"
-            >
-
           </a>
 
 
@@ -3181,63 +3295,7 @@
           </a>
 
 
-          <!-- GOOGLE -->
 
-          <a
-            class="hero-tile hero-side-card hero-google-card"
-            href="https://g.page/r/CTX7nix10PEsEAE/review"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-
-            <div class="hero-tile-content">
-
-
-              <div class="hero-google-copy">
-
-                <span class="hero-google-eyebrow">
-                  TU OPINIÓN NOS AYUDA A CRECER
-                </span>
-
-                <h2>
-                  ¿Disfrutaste nuestro café?
-                </h2>
-
-                <p>
-                  Déjanos una reseña en Google Maps y ayuda a más personas a conocernos.
-                </p>
-
-                <span class="hero-card-cta">
-                  DEJAR RESEÑA →
-                </span>
-
-              </div>
-
-
-              <div class="hero-google-review-box">
-
-                <img
-                  src="googlereviews.png"
-                  class="hero-google-review-logo"
-                  alt="Google Reviews"
-                >
-
-                <div class="hero-google-review-divider"></div>
-
-                <div class="hero-google-review-question">
-                  ¿Cómo estuvo tu café?
-                </div>
-
-                <div class="hero-google-review-caption">
-                  Te leemos en Google.
-                </div>
-
-              </div>
-
-
-            </div>
-
-          </a>
 
 
         </div>
@@ -3678,6 +3736,43 @@
 
   </div>
 
+
+  <script>
+    (() => {
+      const card = document.querySelector(".hero-app-card");
+      if (!card) return;
+      const phone = card.querySelector(".hero-app-phone");
+      const reflection = card.querySelector(".hero-app-phone-reflection");
+      if (!phone || !reflection) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let frame = 0;
+      let x = 0;
+      let y = 0;
+      function reset() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        phone.style.transform = "";
+        reflection.style.transform = "";
+      }
+      card.addEventListener("pointermove", event => {
+        if (reduced.matches || event.pointerType === "touch") return;
+        const bounds = card.getBoundingClientRect();
+        x = (event.clientX - bounds.left) / bounds.width - .5;
+        y = (event.clientY - bounds.top) / bounds.height - .5;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          // Keep the phone facing forward, including while it moves.
+          phone.style.transform = `translate3d(${x * 5}px,${-y * 7}px,0)`;
+          reflection.style.transform = `translateX(${x * 5}%)`;
+        });
+      });
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("blur", reset);
+      reduced.addEventListener("change", reset);
+    })();
+
+  </script>
 
   <script>
 
