@@ -3128,10 +3128,17 @@
 
     /* Miellé: PNG original, proveedor visible y tipografía compartida con Pickup & Delivery. */
     .hero-mielle-card {
-      --tile-image: none;
-      background: radial-gradient(ellipse at 23% 75%, rgba(109,76,51,.12), transparent 65%), #392b22;
+      --tile-image: url("mielle-fondo.jpg");
+      background: #392b22;
     }
-    .hero-mielle-card::before, .hero-mielle-card::after { display: none; }
+    .hero-mielle-card::before {
+      display: block; filter: blur(30px); transform: scale(1.2); opacity: .85;
+    }
+    .hero-mielle-card:hover::before { transform: scale(1.2); }
+    .hero-mielle-card::after {
+      display: block;
+      background: linear-gradient(90deg, rgba(39,25,17,.36), rgba(39,25,17,.62));
+    }
     .hero-mielle-layout {
       position: relative; z-index: 2; width: 100%; height: 100%;
       display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 57%);
@@ -3153,8 +3160,7 @@
       text-align: right;
     }
     .hero-mielle-brand { display: block; position: relative; width: 142px; height: 84px; overflow: hidden; margin-top: 4px; }
-    .hero-mielle-brand img { position: absolute; width: 196px; height: 196px; max-width: none; top: -51px; left: -29px; object-fit: contain; }
-    .hero-mielle-description { margin: 8px 0 0; color: #f6eee7; }
+    .hero-mielle-brand img { position: absolute; width: 196px; height: 196px; max-width: none; top: -51px; left: -29px; object-fit: contain; filter: brightness(0) invert(1); }
     .hero-mielle-details .hero-mielle-availability { top: 0; margin-top: 10px; }
     @media (max-width: 900px) {
       .hero-mielle-card { min-height: 360px; }
@@ -3314,11 +3320,9 @@
                 <img src="mielle-reposteria.png" alt="Selección de repostería de Miellé" width="1200" height="897" loading="eager" decoding="async">
               </div>
               <div class="hero-mielle-details">
-                <span class="hero-app-eyebrow hero-mielle-supplier">NUESTRA REPOSTERÍA, A CARGO DE</span>
                 <span class="hero-mielle-brand">
                   <img src="miellelogohighqty.PNG" alt="Miellé Repostería" width="1408" height="1408" loading="eager" decoding="async">
                 </span>
-                <p class="hero-main-description hero-mielle-description">El complemento<br>perfecto para tu café.</p>
                 <span class="hero-mielle-availability">CONSULTAR</span>
               </div>
             </div>
