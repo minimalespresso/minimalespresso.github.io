@@ -714,51 +714,6 @@
     }
 
 
-    /* SE TERMINA PRONTO */
-
-    .stock-status.low {
-      color:
-        rgba(255,255,255,.82);
-    }
-
-    .stock-status.low
-    .stock-status-dot {
-      background: #f3a83b;
-
-      box-shadow:
-        0 0 0 0
-        rgba(243,168,59,.42);
-
-      animation:
-        lowPulse
-        2.1s
-        ease-out
-        infinite;
-    }
-
-    @keyframes lowPulse {
-
-      0% {
-        box-shadow:
-          0 0 0 0
-          rgba(243,168,59,.40);
-      }
-
-      70% {
-        box-shadow:
-          0 0 0 8px
-          rgba(243,168,59,0);
-      }
-
-      100% {
-        box-shadow:
-          0 0 0 0
-          rgba(243,168,59,0);
-      }
-
-    }
-
-
     /* AGOTADO */
 
     .stock-status.sold-out {
@@ -3031,17 +2986,9 @@
       }
 
 
-      if (
-        statusElement?.classList
-          .contains("low")
-      ) {
-
-        return "low";
-
-      }
 
 
-      return "available";
+      return "sold_out";
 
     }
 
@@ -3065,7 +3012,6 @@
       productDetailStatus
         .classList.remove(
           "available",
-          "low",
           "sold-out"
         );
 
@@ -3082,54 +3028,6 @@
         productDetailStatusText
           .textContent =
             "Disponible";
-
-
-        productOrderButton
-          .classList.remove(
-            "is-disabled"
-          );
-
-        productOrderButton
-          .removeAttribute(
-            "aria-disabled"
-          );
-
-        productOrderButton
-          .textContent = "";
-
-
-        productOrderButton
-          .append(
-            document.createTextNode(
-              "ORDENAR POR WHATSAPP "
-            )
-          );
-
-
-        const icon =
-          document.createElement(
-            "i"
-          );
-
-        icon.className =
-          "fa-brands fa-whatsapp";
-
-        productOrderButton
-          .append(icon);
-
-
-      } else if (
-        availability === "low"
-      ) {
-
-        productDetailStatus
-          .classList.add(
-            "low"
-          );
-
-        productDetailStatusText
-          .textContent =
-            "Se termina pronto";
 
 
         productOrderButton
@@ -3379,285 +3277,111 @@
       );
 
 
-    /* =========================
-       INVENTARIO EN TIEMPO REAL
-    ========================= */
+    /* Disponibilidad comercial: el mismo catálogo publicado por Productos de OMS. */
+    const PASTRY_AVAILABILITY_URL =
+      "https://oms-catalog.minimalespresso.com/api/v1/public/bakery";
+    const PASTRY_AVAILABILITY_REFRESH_MS = 15000;
+    const PASTRY_AVAILABILITY_CACHE_KEY = "minimal-pastry-products-v2";
+    const PASTRY_AVAILABILITY_MAX_AGE_MS = 5 * 60 * 1000;
+    let lastVerifiedAvailabilityAt = 0;
+    let pastryAvailabilityRequestInFlight = false;
 
-    const PASTRY_INVENTORY_URL =
-      "https://api.minimalespresso.com/api/inventory/bakery";
-
-    const PASTRY_INVENTORY_REFRESH_MS =
-      15000;
-
-    const PASTRY_INVENTORY_CACHE_KEY =
-      "minimal-pastry-availability";
-
-
-    function applyPastryStatuses(
-      products
-    ) {
-
-      if (
-        !products ||
-        typeof products !== "object"
-      ) {
-        return;
-      }
-
-
-      currentPastryStatuses = {
-        ...currentPastryStatuses,
-        ...products
-      };
-
-
-      Object.entries(
-        products
-      ).forEach(
-        ([productId, availability]) => {
-
-          const status =
-            document.querySelector(
-              `[data-status="${productId}"]`
-            );
-
-          if (!status) return;
-
-
-          const text =
-            status.querySelector(
-              ".status-text"
-            );
-
-          if (!text) return;
-
-
-          status.classList.remove(
-            "available",
-            "low",
-            "sold-out"
-          );
-
-
-          if (
-            availability === "available"
-          ) {
-
-            status.classList.add(
-              "available"
-            );
-
-            text.textContent =
-              "Disponible";
-
-
-          } else if (
-            availability === "low"
-          ) {
-
-            status.classList.add(
-              "low"
-            );
-
-            text.textContent =
-              "Se termina pronto";
-
-
-          } else if (
-            availability === "sold_out"
-          ) {
-
-            status.classList.add(
-              "sold-out"
-            );
-
-            text.textContent =
-              "Agotado";
-
-          }
-
-        }
-      );
-
-
-      if (
-        currentOpenProductId
-      ) {
-
-        const product =
-          pastryProducts[
-            currentOpenProductId
-          ];
-
-
-        if (product) {
-
-          productOrderButton.href =
-            `https://wa.me/5216864310241?text=${encodeURIComponent(
-              `Hola, quiero pedir un ${product.name}.`
-            )}`;
-
-        }
-
-
-        updateProductDetailStatus(
-          currentOpenProductId
-        );
-
-      }
-
+    function pastryNameKey(name) {
+      return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .trim().toLocaleLowerCase("es").replace(/\s+/g, " ");
     }
 
+    function statusesFromProducts(products) {
+      if (!Array.isArray(products) || products.some(product =>
+        !product || typeof product.name !== "string" ||
+        typeof product.isAvailable !== "boolean")) {
+        throw new Error("Respuesta de Productos inválida");
+      }
+      return Object.fromEntries(Object.entries(pastryProducts).map(([id, product]) => {
+        const matches = products.filter(item => pastryNameKey(item.name) === pastryNameKey(product.name));
+        return [id, matches.length === 1 && matches[0].isAvailable ? "available" : "sold_out"];
+      }));
+    }
+
+    function applyPastryStatuses(products) {
+      currentPastryStatuses = Object.fromEntries(Object.keys(pastryProducts).map(id =>
+        [id, products[id] === "available" ? "available" : "sold_out"]));
+      for (const [productId, availability] of Object.entries(currentPastryStatuses)) {
+        const status = document.querySelector(`[data-status="${productId}"]`);
+        if (!status) continue;
+        const available = availability === "available";
+        status.classList.remove("available", "sold-out");
+        status.classList.add(available ? "available" : "sold-out");
+        status.querySelector(".status-text").textContent = available ? "Disponible" : "Agotado";
+        status.style.visibility = "";
+      }
+      if (currentOpenProductId) {
+        const product = pastryProducts[currentOpenProductId];
+        if (product) productOrderButton.href =
+          `https://wa.me/5216864310241?text=${encodeURIComponent(`Hola, quiero pedir un ${product.name}.`)}`;
+        updateProductDetailStatus(currentOpenProductId);
+      }
+    }
+
+    function hideUnverifiedPastryStatuses() {
+      currentPastryStatuses = {};
+      document.querySelectorAll("[data-status]").forEach(status => { status.style.visibility = "hidden"; });
+      if (currentOpenProductId) updateProductDetailStatus(currentOpenProductId);
+    }
 
     function loadCachedPastryStatuses() {
-
       try {
-
-        const cached =
-          localStorage.getItem(
-            PASTRY_INVENTORY_CACHE_KEY
-          );
-
-        if (!cached) return;
-
-
-        const parsed =
-          JSON.parse(cached);
-
-
-        applyPastryStatuses(
-          parsed.products
-        );
-
-
+        const cached = JSON.parse(localStorage.getItem(PASTRY_AVAILABILITY_CACHE_KEY));
+        if (!cached || cached.source !== "products" || !Number.isFinite(cached.verifiedAt) ||
+            Date.now() - cached.verifiedAt > PASTRY_AVAILABILITY_MAX_AGE_MS ||
+            cached.verifiedAt > Date.now() || !cached.products ||
+            Object.keys(pastryProducts).some(id => !["available", "sold_out"].includes(cached.products[id]))) return;
+        lastVerifiedAvailabilityAt = cached.verifiedAt;
+        applyPastryStatuses(cached.products);
       } catch (error) {
-
-        console.warn(
-          "No se pudo leer el inventario guardado:",
-          error
-        );
-
+        console.warn("No se pudo leer la disponibilidad guardada:", error);
       }
-
     }
-
 
     async function updatePastryStatuses() {
-
-      const controller =
-        new AbortController();
-
-
-      const timeout =
-        setTimeout(
-          () => controller.abort(),
-          5000
-        );
-
-
+      if (document.hidden || pastryAvailabilityRequestInFlight) return;
+      pastryAvailabilityRequestInFlight = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
       try {
-
-        const response =
-          await fetch(
-            PASTRY_INVENTORY_URL,
-            {
-              method: "GET",
-              cache: "no-store",
-              signal: controller.signal
-            }
-          );
-
-
-        if (!response.ok) {
-
-          throw new Error(
-            `HTTP ${response.status}`
-          );
-
-        }
-
-
-        const inventory =
-          await response.json();
-
-
-        if (
-          !inventory ||
-          !inventory.products ||
-          typeof inventory.products
-            !== "object"
-        ) {
-
-          throw new Error(
-            "Respuesta de inventario inválida"
-          );
-
-        }
-
-
-        // New pastries are available only when the inventory API explicitly
-        // returns their stock status. Never infer stock from a missing field.
-        const verifiedProducts = { ...inventory.products };
-        for (const id of ["bostock-chocolate-coco", "cheesecake-manzana-caramelo"]) {
-          if (!Object.hasOwn(verifiedProducts, id)) {
-            verifiedProducts[id] = "sold_out";
-          }
-        }
-        applyPastryStatuses(verifiedProducts);
-
-
+        const response = await fetch(PASTRY_AVAILABILITY_URL, {
+          method: "GET", cache: "no-store", signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const catalog = await response.json();
+        if (catalog?.source !== "products") throw new Error("Fuente de disponibilidad inválida");
+        const statuses = statusesFromProducts(catalog.products);
+        lastVerifiedAvailabilityAt = Date.now();
+        applyPastryStatuses(statuses);
         try {
-
-          localStorage.setItem(
-            PASTRY_INVENTORY_CACHE_KEY,
-            JSON.stringify({
-              products:
-                verifiedProducts,
-
-              updatedAt:
-                inventory.updatedAt || null
-            })
-          );
-
-
-        } catch (cacheError) {
-
-          console.warn(
-            "No se pudo guardar el inventario localmente:",
-            cacheError
-          );
-
+          localStorage.setItem(PASTRY_AVAILABILITY_CACHE_KEY, JSON.stringify({
+            source: "products", products: statuses, verifiedAt: lastVerifiedAvailabilityAt
+          }));
+        } catch (error) {
+          console.warn("No se pudo guardar la disponibilidad:", error);
         }
-
-
       } catch (error) {
-
-        console.warn(
-          "No se pudo actualizar la disponibilidad de repostería:",
-          error
-        );
-
-
+        if (Date.now() - lastVerifiedAvailabilityAt > PASTRY_AVAILABILITY_MAX_AGE_MS)
+          hideUnverifiedPastryStatuses();
+        console.warn("No se pudo actualizar la disponibilidad de repostería:", error);
       } finally {
-
-        clearTimeout(
-          timeout
-        );
-
+        clearTimeout(timeout);
+        pastryAvailabilityRequestInFlight = false;
       }
-
     }
 
-
+    hideUnverifiedPastryStatuses();
     loadCachedPastryStatuses();
-
     updatePastryStatuses();
-
-
-    setInterval(
-      updatePastryStatuses,
-      PASTRY_INVENTORY_REFRESH_MS
-    );
+    setInterval(updatePastryStatuses, PASTRY_AVAILABILITY_REFRESH_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updatePastryStatuses();
+    });
 
 
     document.addEventListener(
